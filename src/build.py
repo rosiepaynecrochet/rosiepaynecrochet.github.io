@@ -64,6 +64,21 @@ PAGES = [
         "book": "compact",
     },
     {
+        "slug": "magic-ring",
+        "file": "magic-ring.html",
+        "nav": "Magic ring",
+        "title": "Magic Ring Keeps Coming Undone? How to Fix It",
+        "h1": "Magic Ring That Stays Shut",
+        "standfirst": "Why the centre opens up again, how to close it for good, and how to "
+                      "rescue one that has already loosened.",
+        "desc": "Why a crochet magic ring comes undone and how to stop it: tail length, "
+                "a three-direction weave, a double ring, and how to repair an open centre.",
+        "card": "Why the centre opens up, and how to keep it closed.",
+        "book": "compact",
+        "updated": "December 2026",
+        "published": "2026-12-28",
+    },
+    {
         "slug": "crochet-terms",
         "file": "crochet-terms.html",
         "nav": "US vs UK terms",
@@ -279,7 +294,7 @@ def render(page, book_full):
 
     foot = ('<div class="footband">\n'
             '  <div class="bandinner">\n'
-            f"{FOOTER}\n"
+            f"{FOOTER.replace(UPDATED, page.get('updated', UPDATED))}\n"
             "  </div>\n"
             "</div>")
 
@@ -313,7 +328,7 @@ def render(page, book_full):
 <meta property="og:image:height" content="1200">
 <meta property="og:image:alt" content="Cover of Crazy Crochet Hacks Every Beginner Wishes They Knew by Rosie Payne">
 <meta property="article:author" content="{AUTHOR}">
-<meta property="article:published_time" content="{PUBLISHED}">
+<meta property="article:published_time" content="{page.get("published", PUBLISHED)}">
 
 <meta name="description" content="{desc}">
 <meta name="author" content="{AUTHOR}">
@@ -372,7 +387,7 @@ def main():
 
     # sitemap + robots, so Google indexes this as well as Pinterest
     urls = "\n".join(
-        f"  <url><loc>{SITE}{url_for(p['slug'])}</loc><lastmod>{PUBLISHED}</lastmod></url>"
+        f"  <url><loc>{SITE}{url_for(p['slug'])}</loc><lastmod>{p.get('published', PUBLISHED)}</lastmod></url>"
         for p in PAGES
     )
     (OUT / "sitemap.xml").write_text(
