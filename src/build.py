@@ -79,6 +79,21 @@ PAGES = [
         "published": "2026-12-28",
     },
     {
+        "slug": "amigurumi",
+        "file": "amigurumi.html",
+        "nav": "Amigurumi",
+        "title": "Amigurumi for Beginners: Supplies, Stitches and First Project",
+        "h1": "Amigurumi for Beginners",
+        "standfirst": "What to buy, the five skills every crochet toy uses, and a small "
+                      "practice piece to try them on.",
+        "desc": "Amigurumi for beginners: yarn and hook choice, five core skills, a practice "
+                "ball pattern, common problems and toy safety.",
+        "card": "Supplies, five core skills and a first practice piece.",
+        "book": "compact",
+        "updated": "December 2026",
+        "published": "2026-12-29",
+    },
+    {
         "slug": "crochet-terms",
         "file": "crochet-terms.html",
         "nav": "US vs UK terms",
